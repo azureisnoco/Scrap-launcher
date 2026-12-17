@@ -77,7 +77,7 @@ a {
   background-color: #274b35;
   background-image:
     linear-gradient(rgba(8, 20, 14, 0.55), rgba(8, 20, 14, 0.8)),
-    url("banner.png");
+    url("Banner.png");
   background-position: center;
   background-size: cover;
 }
