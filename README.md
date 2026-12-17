@@ -1,4 +1,3 @@
-# Velora Launcher
-the launcher for the upcoming open world mmo, Velora.
+# Scrap Launcher
 Check out the official page!
-https://azureisnoco.github.io/velora-launcher/
+https://azureisnoco.github.io/Scrap-launcher/
