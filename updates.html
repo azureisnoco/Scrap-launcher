@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Follow the latest development updates for Scrap."
+  >
+
+  <title>Scrap — Development Updates</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">SCRAP</a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      Menu
+    </button>
+
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="updates.html">Updates</a>
+      <a href="index.html#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wiki-hero">
+      <div class="wiki-hero-content">
+        <p class="eyebrow">FOLLOW THE JOURNEY</p>
+        <h1>Development Updates</h1>
+
+        <p>
+          See what’s being worked on as Scrap grows.
+        </p>
+
+        <a class="button button-secondary" href="index.html">
+          Back to Home
+        </a>
+      </div>
+    </section>
+
+    <div class="wiki-layout">
+      <aside class="wiki-contents">
+        <h2>Updates</h2>
+
+        <nav aria-label="Update contents">
+          <a href="#welcome">Welcome</a>
+          <a href="#inventory">Inventory</a>
+          <a href="#world">World Generation</a>
+          <a href="#multiplayer">Multiplayer</a>
+        </nav>
+      </aside>
+
+      <div class="wiki-content">
+        <!-- Add future updates above this section -->
+        <section class="wiki-article" id="welcome">
+          <p class="eyebrow">DEVELOPMENT JOURNAL</p>
+          <h2>Welcome to Scrap’s Updates</h2>
+
+          <p>
+            This is where we’ll share progress on Scrap as the game
+            develops. Features are still being built and may change.
+          </p>
+
+          <div class="wiki-notice">
+            Scrap is still in development and isn’t available for
+            public download yet.
+          </div>
+        </section>
+
+        <section class="wiki-article" id="inventory">
+          <p class="eyebrow">IN DEVELOPMENT</p>
+          <h2>Building the Inventory</h2>
+
+          <p>
+            Work has started on a six-slot inventory. It opens and
+            closes with the E key, and item icons are being tested.
+          </p>
+
+          <p class="wiki-muted">
+            Collecting items is not finished yet.
+          </p>
+        </section>
+
+        <section class="wiki-article" id="world">
+          <p class="eyebrow">IN DEVELOPMENT</p>
+          <h2>Growing the World</h2>
+
+          <p>
+            Scrap’s world uses generated terrain, trees, and boulders.
+            Object placement is still being improved, including a bug
+            where some objects appear on water.
+          </p>
+        </section>
+
+        <section class="wiki-article" id="multiplayer">
+          <p class="eyebrow">BEING INVESTIGATED</p>
+          <h2>Multiplayer Progress</h2>
+
+          <p>
+            Multiplayer is a work in progress. We’re investigating an
+            issue where players don’t appear in different tabs.
+          </p>
+        </section>
+
+        <section class="wiki-article">
+          <h2>More to Come</h2>
+
+          <p>
+            More updates will be added as development continues.
+            Thanks for following Scrap’s journey!
+          </p>
+
+          <a class="button button-primary" href="wiki.html">
+            Explore the Wiki
+          </a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Scrap</p>
+    <p>Made for the adventure ahead.</p>
+  </footer>
+</body>
+</html>
