@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta
     name="description"
-    content="Explore the official Velora wiki and learn about the game."
+    content="Explore the official Scrap wiki and learn about the game."
   >
 
-  <title>Velora Wiki</title>
+  <title>Scrap Wiki</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">VELORA</a>
+    <a class="logo" href="index.html">SCRAP</a>
 
     <button
       class="menu-toggle"
@@ -36,15 +37,14 @@
   </header>
 
   <main>
-    <!-- Wiki introduction -->
     <section class="wiki-hero">
       <div class="wiki-hero-content">
         <p class="eyebrow">THE OFFICIAL GUIDE</p>
-        <h1>Velora Wiki</h1>
+        <h1>Scrap Wiki</h1>
 
         <p>
-          Your guide to the world of Velora, its controls, and the
-          adventure taking shape.
+          Your guide to the world of Scrap, its controls,
+          and the adventure taking shape.
         </p>
 
         <a class="button button-secondary" href="index.html">
@@ -54,7 +54,6 @@
     </section>
 
     <div class="wiki-layout">
-      <!-- Contents -->
       <aside class="wiki-contents">
         <h2>On this page</h2>
 
@@ -62,6 +61,7 @@
           <a href="#welcome">Welcome</a>
           <a href="#getting-started">Getting Started</a>
           <a href="#controls">Controls</a>
+          <a href="#inventory">Inventory</a>
           <a href="#world">The World</a>
           <a href="#terrain">Terrain</a>
           <a href="#objects">World Objects</a>
@@ -73,22 +73,20 @@
         </nav>
       </aside>
 
-      <!-- Main wiki content -->
       <div class="wiki-content">
-
         <section class="wiki-article" id="welcome">
           <p class="eyebrow">START HERE</p>
-          <h2>Welcome to Velora</h2>
+          <h2>Welcome to Scrap</h2>
 
           <p>
-            Velora is a top-down multiplayer game in development.
+            Scrap is a top-down multiplayer game in development.
             This wiki is the place to learn about the game and follow
             its features as they grow.
           </p>
 
           <div class="wiki-notice">
             <strong>Development notice:</strong>
-            Velora is still being built. Features may change, and some
+            Scrap is still being built. Features may change, and some
             things described here are works in progress.
           </div>
         </section>
@@ -98,13 +96,13 @@
           <h2>Getting Started</h2>
 
           <p>
-            When Velora is ready to download, the launcher will include
-            the game. You’ll be able to open the launcher and press
-            <strong>PLAY</strong> to start.
+            When Scrap is ready to download, the launcher will include
+            the game. Open the launcher and press <strong>PLAY</strong>
+            to start.
           </p>
 
           <ol>
-            <li>Open the Velora launcher.</li>
+            <li>Open the Scrap launcher.</li>
             <li>Choose any launcher settings you want to change.</li>
             <li>Press <strong>PLAY</strong> to open the game.</li>
             <li>Use the movement controls to explore the world.</li>
@@ -129,26 +127,36 @@
                   <th>Action</th>
                 </tr>
               </thead>
+
               <tbody>
                 <tr>
                   <td><kbd>W</kbd></td>
                   <td>Move up</td>
                 </tr>
+
                 <tr>
                   <td><kbd>A</kbd></td>
                   <td>Move left</td>
                 </tr>
+
                 <tr>
                   <td><kbd>S</kbd></td>
                   <td>Move down</td>
                 </tr>
+
                 <tr>
                   <td><kbd>D</kbd></td>
                   <td>Move right</td>
                 </tr>
+
                 <tr>
                   <td>Mouse</td>
                   <td>Face toward the cursor</td>
+                </tr>
+
+                <tr>
+                  <td><kbd>E</kbd></td>
+                  <td>Open or close the inventory</td>
                 </tr>
               </tbody>
             </table>
@@ -159,12 +167,32 @@
           </p>
         </section>
 
+        <section class="wiki-article" id="inventory">
+          <p class="eyebrow">YOUR ITEMS</p>
+          <h2>Inventory</h2>
+
+          <p>
+            The inventory is being built as a place to hold items.
+            The current design has six slots arranged in two rows.
+          </p>
+
+          <p>
+            Press <kbd>E</kbd> to open or close it. Item icons and
+            collecting are still being worked on.
+          </p>
+
+          <div class="wiki-notice">
+            The inventory is an early feature and may change as
+            development continues.
+          </div>
+        </section>
+
         <section class="wiki-article" id="world">
           <p class="eyebrow">EXPLORE</p>
           <h2>The World</h2>
 
           <p>
-            Velora is viewed from above. As you move, the camera follows
+            Scrap is viewed from above. As you move, the camera follows
             your adventure and more of the world comes into view.
           </p>
 
@@ -187,7 +215,7 @@
           <h2>Terrain</h2>
 
           <p>
-            Velora’s current world contains different colored terrain,
+            Scrap’s current world contains different colored terrain,
             including grass, sand, and water. The terrain is generated
             from tiles as you explore.
           </p>
@@ -210,7 +238,7 @@
           </div>
 
           <p class="wiki-muted">
-            Terrain appearance and behavior may change as the world
+            Terrain appearance and behavior may change as world
             generation improves.
           </p>
         </section>
@@ -228,28 +256,22 @@
           <div class="wiki-feature-grid">
             <div class="wiki-feature">
               <h3>🌲 Trees</h3>
-              <p>
-                Trees are part of the current object-generation tests.
-              </p>
+              <p>Trees are part of the current object-generation tests.</p>
             </div>
 
             <div class="wiki-feature">
               <h3>🪨 Boulders</h3>
-              <p>
-                Boulders add rocky details to the landscape.
-              </p>
+              <p>Boulders add rocky details to the landscape.</p>
             </div>
           </div>
 
           <div class="wiki-notice">
-            Object placement is still being developed. Objects may
-            currently appear in places that will be improved later,
-            such as on water.
+            Object placement is still being developed. Some objects may
+            still appear on water.
           </div>
 
           <p>
-            Gathering, pickups, and collisions are not yet documented
-            as finished features.
+            Gathering, pickups, and collisions are not finished features.
           </p>
         </section>
 
@@ -259,13 +281,13 @@
 
           <p>
             Buildings and shelters are being explored as part of
-            Velora’s world. A wooden shelter design has been created
+            Scrap’s world. A wooden shelter design has been created
             for testing.
           </p>
 
           <p>
             How buildings will appear and what players can do with them
-            is still being decided. Check back as development continues!
+            is still being decided.
           </p>
         </section>
 
@@ -274,7 +296,7 @@
           <h2>Multiplayer</h2>
 
           <p>
-            Velora is being developed with multiplayer in mind. Players
+            Scrap is being developed with multiplayer in mind. Players
             can choose usernames and rooms in the current project.
           </p>
 
@@ -287,8 +309,7 @@
           <h3>Rooms</h3>
           <p>
             Rooms are intended to help players connect with others.
-            More details about joining and sharing worlds will be added
-            once those features are ready.
+            More details will be added once those features are ready.
           </p>
 
           <h3>Usernames</h3>
@@ -299,11 +320,11 @@
         </section>
 
         <section class="wiki-article" id="launcher">
-          <p class="eyebrow">OPENING VELORA</p>
+          <p class="eyebrow">OPENING SCRAP</p>
           <h2>The Launcher</h2>
 
           <p>
-            The Velora launcher opens the game and lets you choose how
+            The Scrap launcher opens the game and lets you choose how
             its window behaves. Launcher settings are saved locally.
           </p>
 
@@ -315,21 +336,13 @@
               <strong>Hide launcher while playing:</strong> hide the
               launcher until the game closes.
             </li>
+            <li><strong>Game window size:</strong> choose a window size.</li>
+            <li><strong>Resizable:</strong> allow resizing the game window.</li>
             <li>
-              <strong>Game window size:</strong> choose a window size.
-            </li>
-            <li>
-              <strong>Resizable:</strong> allow resizing the game window.
-            </li>
-            <li>
-              <strong>Always on top:</strong> keep the game above other
-              windows.
+              <strong>Always on top:</strong> keep the game above other windows.
             </li>
             <li><strong>Mute game:</strong> turn off the game’s audio.</li>
-            <li>
-              <strong>Hide menu bar:</strong> hide the game window’s
-              menu bar.
-            </li>
+            <li><strong>Hide menu bar:</strong> hide the game window’s menu bar.</li>
           </ul>
 
           <p>
@@ -350,7 +363,7 @@
           <h2>Frequently Asked Questions</h2>
 
           <div class="wiki-question">
-            <h3>Is Velora available to download?</h3>
+            <h3>Is Scrap available to download?</h3>
             <p>
               Not yet. The download section on the home page will be
               updated when a public build is ready.
@@ -368,7 +381,7 @@
           <div class="wiki-question">
             <h3>Will the game change?</h3>
             <p>
-              Yes! Velora is in development, so features, controls,
+              Yes! Scrap is in development, so features, controls,
               and the world may change.
             </p>
           </div>
@@ -382,12 +395,12 @@
           </div>
 
           <div class="wiki-question">
-            <h3>Will Velora be impacted next year in any way?</h3>
+            <h3>Will Scrap be impacted next year in any way?</h3>
             <p>
               During development, there were some rising concerns about
               what will happen to UK users in the month of May next year
               and so on. By this we mean multiplayer might be affected
-              or Velora might be entirely banned. So far, we don't know
+              or Scrap might be entirely banned. So far, we don't know
               what will happen. Wish us luck twin 🥀🥀🥀🥀
             </p>
           </div>
@@ -398,11 +411,12 @@
           <h2>Development</h2>
 
           <p>
-            Velora is growing one step at a time. Some areas being
+            Scrap is growing one step at a time. Some areas being
             worked on or considered include:
           </p>
 
           <ul>
+            <li>Building and improving the inventory.</li>
             <li>Improving world and object generation.</li>
             <li>Keeping objects out of unsuitable terrain.</li>
             <li>Investigating multiplayer player visibility.</li>
@@ -418,13 +432,12 @@
             Return to Home
           </a>
         </section>
-
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> Velora</p>
+    <p>© <span id="year"></span> Scrap</p>
     <p>Made for the adventure ahead.</p>
   </footer>
 </body>
