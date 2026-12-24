@@ -2,139 +2,226 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta
-    name="description"
-    content="Follow the latest development updates for Scrap."
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a16">
 
-  <title>Scrap — Development Updates</title>
+  <title>Development Updates | Scrap</title>
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #101a16;
+      color: #e8f2e9;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #8de6a4;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #14251b;
+      border-bottom: 1px solid #31563b;
+      padding: 16px 20px;
+    }
+
+    nav {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      color: #a4f0b2;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: #e8f2e9;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px 70px;
+    }
+
+    .hero {
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      color: #a4f0b2;
+      font-size: 2.3rem;
+      margin: 0 0 10px;
+    }
+
+    .hero p {
+      color: #b8cbbb;
+      margin: 0;
+    }
+
+    .card {
+      background: #1b3024;
+      border: 1px solid #31563b;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      color: #a4f0b2;
+      margin-top: 0;
+    }
+
+    .card h3 {
+      color: #c5f5cd;
+      margin-bottom: 5px;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      margin-top: 8px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #315e3c;
+      color: #d4ffdc;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .button {
+      display: inline-block;
+      background: #70ce84;
+      color: #102017;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #91e4a2;
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid #31563b;
+      padding: 20px;
+      text-align: center;
+      color: #9db6a2;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="site-header">
-    <a class="logo" href="index.html">SCRAP</a>
+  <header>
+    <nav>
+      <a class="logo" href="index.html">Scrap</a>
 
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="site-nav"
-    >
-      Menu
-    </button>
-
-    <nav id="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="updates.html">Updates</a>
-      <a href="index.html#download">Download</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="wiki.html">Wiki</a>
+        <a href="updates.html">Updates</a>
+      </div>
     </nav>
   </header>
 
   <main>
-    <section class="wiki-hero">
-      <div class="wiki-hero-content">
-        <p class="eyebrow">FOLLOW THE JOURNEY</p>
-        <h1>Development Updates</h1>
-
-        <p>
-          See what’s being worked on as Scrap grows.
-        </p>
-
-        <a class="button button-secondary" href="index.html">
-          Back to Home
-        </a>
-      </div>
+    <section class="hero">
+      <h1>Development Updates</h1>
+      <p>Follow along as Scrap grows, one update at a time.</p>
     </section>
 
-    <div class="wiki-layout">
-      <aside class="wiki-contents">
-        <h2>Updates</h2>
+    <article class="card">
+      <span class="tag">Latest Progress</span>
+      <h2>Gathering, Swimming & Multiplayer</h2>
 
-        <nav aria-label="Update contents">
-          <a href="#welcome">Welcome</a>
-          <a href="#inventory">Inventory</a>
-          <a href="#world">World Generation</a>
-          <a href="#multiplayer">Multiplayer</a>
-        </nav>
-      </aside>
+      <p>
+        We've been working on the world of Scrap and adding more
+        ways to explore and gather resources.
+      </p>
 
-      <div class="wiki-content">
-        <!-- Add future updates above this section -->
-        <section class="wiki-article" id="welcome">
-          <p class="eyebrow">DEVELOPMENT JOURNAL</p>
-          <h2>Welcome to Scrap’s Updates</h2>
+      <h3>Resource Gathering</h3>
+      <ul>
+        <li>Break trees and boulders with the F key.</li>
+        <li>Collect wood and stone in your inventory.</li>
+        <li>Resources stack, with quantities shown on each stack.</li>
+      </ul>
 
-          <p>
-            This is where we’ll share progress on Scrap as the game
-            develops. Features are still being built and may change.
-          </p>
+      <h3>Inventory Saving</h3>
+      <ul>
+        <li>Your inventory now saves locally on your device.</li>
+        <li>Different usernames and rooms have separate inventories.</li>
+        <li>Broken objects aren't saved yet and return after restarting.</li>
+      </ul>
 
-          <div class="wiki-notice">
-            Scrap is still in development and isn’t available for
-            public download yet.
-          </div>
-        </section>
+      <h3>World & Player</h3>
+      <ul>
+        <li>The camera follows the player more smoothly.</li>
+        <li>The player now has a swimming animation in water.</li>
+        <li>World objects are less likely to appear entirely on water.</li>
+      </ul>
 
-        <section class="wiki-article" id="inventory">
-          <p class="eyebrow">IN DEVELOPMENT</p>
-          <h2>Building the Inventory</h2>
+      <h3>Multiplayer</h3>
+      <ul>
+        <li>Players can now appear in the same room.</li>
+        <li>Multiplayer movement smoothing is still being worked on.</li>
+      </ul>
 
-          <p>
-            Work has started on a six-slot inventory. It opens and
-            closes with the E key, and item icons are being tested.
-          </p>
+      <p>There's still plenty to do, but Scrap is coming together!</p>
+    </article>
 
-          <p class="wiki-muted">
-            Collecting items is not finished yet.
-          </p>
-        </section>
-
-        <section class="wiki-article" id="world">
-          <p class="eyebrow">IN DEVELOPMENT</p>
-          <h2>Growing the World</h2>
-
-          <p>
-            Scrap’s world uses generated terrain, trees, and boulders.
-            Object placement is still being improved, including a bug
-            where some objects appear on water.
-          </p>
-        </section>
-
-        <section class="wiki-article" id="multiplayer">
-          <p class="eyebrow">BEING INVESTIGATED</p>
-          <h2>Multiplayer Progress</h2>
-
-          <p>
-            Multiplayer is a work in progress. We’re investigating an
-            issue where players don’t appear in different tabs.
-          </p>
-        </section>
-
-        <section class="wiki-article">
-          <h2>More to Come</h2>
-
-          <p>
-            More updates will be added as development continues.
-            Thanks for following Scrap’s journey!
-          </p>
-
-          <a class="button button-primary" href="wiki.html">
-            Explore the Wiki
-          </a>
-        </section>
-      </div>
-    </div>
+    <a class="button" href="index.html">Back to Home</a>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Scrap</p>
-    <p>Made for the adventure ahead.</p>
+  <footer>
+    <p>© <span id="year"></span> Scrap. All rights reserved.</p>
+    <p>Scrap is currently in development.</p>
   </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 </body>
 </html>
