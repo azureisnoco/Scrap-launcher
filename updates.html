@@ -4,13 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101a16">
-
   <title>Development Updates | Scrap</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -25,9 +22,7 @@
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
+    a:hover { text-decoration: underline; }
 
     header {
       background: #14251b;
@@ -57,9 +52,7 @@
       gap: 18px;
     }
 
-    .nav-links a {
-      color: #e8f2e9;
-    }
+    .nav-links a { color: #e8f2e9; }
 
     main {
       max-width: 900px;
@@ -67,9 +60,7 @@
       padding: 40px 20px 70px;
     }
 
-    .hero {
-      margin-bottom: 30px;
-    }
+    .hero { margin-bottom: 30px; }
 
     .hero h1 {
       color: #a4f0b2;
@@ -92,7 +83,7 @@
 
     .card h2 {
       color: #a4f0b2;
-      margin-top: 0;
+      margin-top: 12px;
     }
 
     .card h3 {
@@ -105,9 +96,7 @@
       margin-top: 8px;
     }
 
-    .card li {
-      margin-bottom: 8px;
-    }
+    .card li { margin-bottom: 8px; }
 
     .tag {
       display: inline-block;
@@ -142,13 +131,8 @@
     }
 
     @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 1.9rem;
-      }
-
-      .card {
-        padding: 18px;
-      }
+      .hero h1 { font-size: 1.9rem; }
+      .card { padding: 18px; }
     }
   </style>
 </head>
@@ -157,7 +141,6 @@
   <header>
     <nav>
       <a class="logo" href="index.html">Scrap</a>
-
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="wiki.html">Wiki</a>
@@ -174,12 +157,31 @@
 
     <article class="card">
       <span class="tag">Latest Progress</span>
-      <h2>Gathering, Swimming & Multiplayer</h2>
+      <h2>Swimming &amp; Multiplayer Improvements</h2>
 
       <p>
-        We've been working on the world of Scrap and adding more
-        ways to explore and gather resources.
+        We've been improving how players move and explore the world
+        of Scrap, both on their own and with friends.
       </p>
+
+      <h3>Multiplayer</h3>
+      <ul>
+        <li>Other players now appear when playing in the same room.</li>
+        <li>Other players' movement and turning now look smoother.</li>
+        <li>Position updates are sent more frequently for more responsive movement.</li>
+      </ul>
+
+      <h3>Swimming</h3>
+      <ul>
+        <li>The player now has a swimming animation in water.</li>
+        <li>Swimming is slower than walking on land.</li>
+        <li>A separate hitbox keeps water detection consistent during animations.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <span class="tag">Game Progress</span>
+      <h2>Gathering, Inventory &amp; World</h2>
 
       <h3>Resource Gathering</h3>
       <ul>
@@ -190,22 +192,15 @@
 
       <h3>Inventory Saving</h3>
       <ul>
-        <li>Your inventory now saves locally on your device.</li>
-        <li>Different usernames and rooms have separate inventories.</li>
+        <li>Your inventory saves locally on your device.</li>
+        <li>Inventories are saved separately for each username and room.</li>
         <li>Broken objects aren't saved yet and return after restarting.</li>
       </ul>
 
-      <h3>World & Player</h3>
+      <h3>World &amp; Player</h3>
       <ul>
         <li>The camera follows the player more smoothly.</li>
-        <li>The player now has a swimming animation in water.</li>
         <li>World objects are less likely to appear entirely on water.</li>
-      </ul>
-
-      <h3>Multiplayer</h3>
-      <ul>
-        <li>Players can now appear in the same room.</li>
-        <li>Multiplayer movement smoothing is still being worked on.</li>
       </ul>
 
       <p>There's still plenty to do, but Scrap is coming together!</p>
