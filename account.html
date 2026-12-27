@@ -130,6 +130,16 @@
         account.hidden = false;
 
         const metadata = session.user.user_metadata || {};
+        const avatar = document.getElementById("avatar");
+const avatarUrl = metadata.avatar_url;
+
+if (avatarUrl && /^https:\/\//i.test(avatarUrl)) {
+  avatar.src = avatarUrl;
+  avatar.hidden = false;
+} else {
+  avatar.hidden = true;
+  avatar.removeAttribute("src");
+}
         displayName.value = metadata.display_name || "";
       } else {
         status.textContent = "Sign in to your Scrap account.";
