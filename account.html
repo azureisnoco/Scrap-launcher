@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account | Scrap</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #101a16;
+      color: #e8f2e9;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    main {
+      max-width: 420px;
+      margin: 80px auto;
+      padding: 25px;
+    }
+
+    .card {
+      background: #1b3024;
+      border: 1px solid #31563b;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    h1 { color: #a4f0b2; }
+
+    button {
+      background: #70ce84;
+      color: #102017;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 8px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    a { color: #8de6a4; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="card">
+      <h1>Scrap Account</h1>
+      <p id="status">Checking your login...</p>
+
+      <button id="login" disabled>Sign in with GitHub</button>
+      <button id="logout" hidden>Log out</button>
+
+      <p><a href="index.html">Back to Scrap</a></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const projectUrl = "https://tlkaxbhoaibflzlbkqqp.supabase.co";
+    const publicKey = "sb_publishable_YP2pi-OdNKB9BIEosYcjjQ_-X9-iVvO";
+
+    const client = supabase.createClient(projectUrl, publicKey);
+    const status = document.getElementById("status");
+    const login = document.getElementById("login");
+    const logout = document.getElementById("logout");
+
+    function showSession(session) {
+      if (session && session.user) {
+        status.textContent = "You're signed in!";
+        login.hidden = true;
+        logout.hidden = false;
+      } else {
+        status.textContent = "Sign in to your Scrap account.";
+        login.hidden = false;
+        login.disabled = false;
+        logout.hidden = true;
+      }
+    }
+
+    client.auth.onAuthStateChange(function (event, session) {
+      showSession(session);
+    });
+
+    client.auth.getSession().then(function (result) {
+      if (result.error) {
+        status.textContent = "Couldn't check login: " + result.error.message;
+        login.disabled = false;
+        return;
+      }
+      showSession(result.data.session);
+    });
+
+    login.addEventListener("click", async function () {
+      login.disabled = true;
+      status.textContent = "Opening GitHub...";
+
+      const result = await client.auth.signInWithOAuth({
+        provider: "github",
+        options: {
+          redirectTo: "https://azureisnoco.github.io/Scrap-launcher/account.html"
+        }
+      });
+
+      if (result.error) {
+        status.textContent = "Login error: " + result.error.message;
+        login.disabled = false;
+      }
+    });
+
+    logout.addEventListener("click", async function () {
+      const result = await client.auth.signOut();
+      if (result.error) {
+        status.textContent = "Logout error: " + result.error.message;
+      } else {
+        showSession(null);
+      }
+    });
+  </script>
+</body>
+</html>
