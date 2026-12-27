@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a16">
   <title>Account | Scrap</title>
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #101a16;
@@ -15,9 +18,9 @@
     }
 
     main {
-      max-width: 420px;
+      max-width: 450px;
       margin: 80px auto;
-      padding: 25px;
+      padding: 20px;
     }
 
     .card {
@@ -37,7 +40,7 @@
       padding: 12px 20px;
       font-weight: bold;
       cursor: pointer;
-      margin: 8px;
+      margin: 8px 0;
     }
 
     button:disabled {
@@ -45,7 +48,27 @@
       cursor: default;
     }
 
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #54755b;
+      border-radius: 8px;
+      background: #101a16;
+      color: #e8f2e9;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
     a { color: #8de6a4; }
+
+    [hidden] { display: none !important; }
   </style>
 </head>
 
@@ -56,7 +79,23 @@
       <p id="status">Checking your login...</p>
 
       <button id="login" disabled>Sign in with GitHub</button>
-      <button id="logout" hidden>Log out</button>
+
+      <div id="account" hidden>
+        <form id="nameForm">
+          <label for="displayName">Display name</label>
+          <input
+            id="displayName"
+            type="text"
+            maxlength="20"
+            placeholder="Choose a display name"
+            required
+          >
+          <button id="saveName" type="submit">Save display name</button>
+        </form>
+
+        <p id="nameStatus" role="status"></p>
+        <button id="logout" type="button">Log out</button>
+      </div>
 
       <p><a href="index.html">Back to Scrap</a></p>
     </div>
@@ -71,17 +110,27 @@
     const status = document.getElementById("status");
     const login = document.getElementById("login");
     const logout = document.getElementById("logout");
+    const account = document.getElementById("account");
+    const nameForm = document.getElementById("nameForm");
+    const displayName = document.getElementById("displayName");
+    const saveName = document.getElementById("saveName");
+    const nameStatus = document.getElementById("nameStatus");
 
     function showSession(session) {
       if (session && session.user) {
         status.textContent = "You're signed in!";
         login.hidden = true;
-        logout.hidden = false;
+        account.hidden = false;
+
+        const metadata = session.user.user_metadata || {};
+        displayName.value = metadata.display_name || "";
       } else {
         status.textContent = "Sign in to your Scrap account.";
         login.hidden = false;
         login.disabled = false;
-        logout.hidden = true;
+        account.hidden = true;
+        displayName.value = "";
+        nameStatus.textContent = "";
       }
     }
 
@@ -115,8 +164,36 @@
       }
     });
 
+    nameForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const name = displayName.value.trim();
+
+      if (!name) {
+        nameStatus.textContent = "Please enter a display name.";
+        return;
+      }
+
+      saveName.disabled = true;
+      nameStatus.textContent = "Saving...";
+
+      const result = await client.auth.updateUser({
+        data: { display_name: name }
+      });
+
+      saveName.disabled = false;
+
+      if (result.error) {
+        nameStatus.textContent = "Couldn't save: " + result.error.message;
+      } else {
+        displayName.value = name;
+        nameStatus.textContent = "Display name saved!";
+      }
+    });
+
     logout.addEventListener("click", async function () {
       const result = await client.auth.signOut();
+
       if (result.error) {
         status.textContent = "Logout error: " + result.error.message;
       } else {
